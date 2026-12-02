@@ -25,5 +25,23 @@
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600/15 selection:text-blue-900">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script id="unbuilt-notice">
+      (function () {
+        function showUnbuiltNotice() {
+          var root = document.getElementById('root');
+          if (!root || root.childElementCount > 0) return;
+          root.innerHTML =
+            '<div style="max-width:560px;margin:64px auto;padding:24px;font-family:system-ui,sans-serif;background:#fff;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;line-height:1.5">' +
+            '<h1 style="font-size:18px;font-weight:700;margin:0 0 8px">TorsioCalc — Version compilée requise</h1>' +
+            '<p style="font-size:14px;color:#475569;margin:0 0 16px">Ce fichier <code>index.html</code> à la racine est le fichier source Vite (non compilé). Pour ouvrir l\u2019application directement sur votre PC ou sur GitHub Pages, ouvrez la version autonome précompilée :</p>' +
+            '<a href="./docs/index.html" style="display:inline-block;padding:10px 16px;background:#1d4ed8;color:#fff;text-decoration:none;border-radius:6px;font-size:14px;font-weight:600">Ouvrir TorsioCalc (docs/index.html)</a>' +
+            '<p style="font-size:12px;color:#64748b;margin:16px 0 0">Sur GitHub Pages : allez dans <strong>Settings \u2192 Pages</strong> puis choisissez <strong>Deploy from a branch \u2192 main / docs</strong> (ou <strong>Source : GitHub Actions</strong>).</p>' +
+            '</div>';
+        }
+        window.addEventListener('DOMContentLoaded', function () {
+          setTimeout(showUnbuiltNotice, 1200);
+        });
+      })();
+    </script>
   </body>
 </html>

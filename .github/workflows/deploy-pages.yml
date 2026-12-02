@@ -26,16 +26,15 @@ jobs:
         with:
           node-version: 22
 
+      - name: Configuration de GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Installation des dépendances
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: npm install --legacy-peer-deps
 
       - name: Compilation de l'application
-        run: npm run build
+        run: npx vite build --base="${{ steps.pages.outputs.base_path }}/"
 
       - name: Préparation de l'artefact GitHub Pages
         uses: actions/upload-pages-artifact@v3
