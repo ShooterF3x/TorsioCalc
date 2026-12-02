@@ -31,11 +31,13 @@
           var root = document.getElementById('root');
           if (!root || root.childElementCount > 0) return;
           root.innerHTML =
-            '<div style="max-width:560px;margin:64px auto;padding:24px;font-family:system-ui,sans-serif;background:#fff;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;line-height:1.5">' +
-            '<h1 style="font-size:18px;font-weight:700;margin:0 0 8px">TorsioCalc — Version compilée requise</h1>' +
-            '<p style="font-size:14px;color:#475569;margin:0 0 16px">Ce fichier <code>index.html</code> à la racine est le fichier source Vite (non compilé). Pour ouvrir l\u2019application directement sur votre PC ou sur GitHub Pages, ouvrez la version autonome précompilée :</p>' +
-            '<a href="./docs/index.html" style="display:inline-block;padding:10px 16px;background:#1d4ed8;color:#fff;text-decoration:none;border-radius:6px;font-size:14px;font-weight:600">Ouvrir TorsioCalc (docs/index.html)</a>' +
-            '<p style="font-size:12px;color:#64748b;margin:16px 0 0">Sur GitHub Pages : allez dans <strong>Settings \u2192 Pages</strong> puis choisissez <strong>Deploy from a branch \u2192 main / docs</strong> (ou <strong>Source : GitHub Actions</strong>).</p>' +
+            '<div style="max-width:560px;margin:64px auto;padding:24px;font-family:system-ui,sans-serif;background:#fff;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;line-height:1.6">' +
+            '<h1 style="font-size:18px;font-weight:700;margin:0 0 10px">TorsioCalc — Compilation Vite requise</h1>' +
+            '<p style="font-size:14px;color:#475569;margin:0 0 12px">Ce fichier <code>index.html</code> est le fichier source React/TypeScript et ne peut pas s\u2019ex\u00e9cuter directement sans compilation.</p>' +
+            '<p style="font-size:13px;color:#0f172a;margin:0 0 6px"><strong>Sur GitHub Pages :</strong></p>' +
+            '<p style="font-size:13px;color:#475569;margin:0 0 12px">Allez dans <strong>Settings \u2192 Pages \u2192 Source</strong>, s\u00e9lectionnez <strong>GitHub Actions</strong>, puis v\u00e9rifiez l\u2019ex\u00e9cution du workflow <code>.github/workflows/deploy-pages.yml</code> dans l\u2019onglet <strong>Actions</strong>.</p>' +
+            '<p style="font-size:13px;color:#0f172a;margin:0 0 6px"><strong>En local sur votre PC :</strong></p>' +
+            '<p style="font-size:13px;color:#475569;margin:0">Lancez <code>npm install</code> puis <code>npm run dev</code> (ouvre <code>http://localhost:3000</code>), ou lancez <code>npm run build</code> pour g\u00e9n\u00e9rer le fichier autonome <code>docs/index.html</code>.</p>' +
             '</div>';
         }
         window.addEventListener('DOMContentLoaded', function () {

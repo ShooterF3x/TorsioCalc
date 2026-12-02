@@ -66,15 +66,16 @@ export default defineConfig(({command}) => {
           html = html.replace(/<script\s+id="unbuilt-notice">[\s\S]*?<\/script>\s*/gi, '');
           html = html.replace(/<link\s+rel="stylesheet"[^>]*href="[^"]*assets\/[^"]*\.css"[^>]*>\s*/gi, '');
 
-          // Inline CSS in <head>
+          // Inline CSS in <head> using a callback so $-patterns in CSS are never interpreted
           if (cssCode) {
-            html = html.replace('</head>', `  <style>\n${cssCode}\n  </style>\n  </head>`);
+            html = html.replace('</head>', () => `  <style>\n${cssCode}\n  </style>\n  </head>`);
           }
 
-          // Inline classic non-module script before </body> so file:// works without CORS
+          // Inline classic non-module script before </body> using a callback so $-patterns (e.g. "$&" in React) are never replaced with </body>
           html = html.replace(
             '</body>',
-            `  <script>\n(function(){\n${jsCode}\n})();\n  </script>\n  </body>`
+            () =>
+              `  <script>\n(function(){\n${jsCode}\n})();\n  </script>\n  </body>`
           );
 
           const docsDir = path.resolve(__dirname, 'docs');
