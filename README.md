@@ -1,6 +1,6 @@
 # TorsioCalc — Calculateur de ressorts de porte sectionnelle
 
-Application web statique (100 % côté client, sans serveur ni clé API) pour le dimensionnement, la vérification et la conversion de ressorts hélicoïdaux de torsion pour portes sectionnelles (normes EN 13906-3 / EN 12604, catalogue de tambours GTP Web / Flexiforce `TCN`, `TLV`, `TPV`).
+Application web statique (100 % côté client, sans serveur ni clé API) pour le dimensionnement, la vérification et la conversion de ressorts hélicoïdaux de torsion pour portes sectionnelles (normes EN 13906-3 / EN 12604, 
 
 ## Développement local
 
