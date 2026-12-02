@@ -1,0 +1,6 @@
+{
+  "name": "TorsioCalc",
+  "description": "Calculateur d'ingénierie pour le dimensionnement, la vérification et la conversion de ressorts de torsion de portes sectionnelles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
